@@ -13,20 +13,12 @@ public class Player2 implements Playable {
 	}
 
 	public void selectCell() {
-		
-		int row = 0;
-		int collumn = 0;
-		
 		Scanner sc = new Scanner(System.in);
-		
-		System.out.println("Enter row");
-		row = sc.nextInt();
-		
-		System.out.println("Enter collumn");
-		collumn = sc.nextInt();
-		
+
+		int row = TUI.readInt(sc, "Enter row");
+		int collumn = TUI.readInt(sc, "Enter collumn");
+
 		grid.selectCell(row, collumn, grid.getOpponent());
-		
 	}
 
 }

@@ -2,8 +2,6 @@ package main;
 
 import java.util.Scanner;
 
-import java.util.Scanner;
-
 public final class TUI {
 	private static Grid grid;
 	private final static int GRIDSIZE = 3;
@@ -16,8 +14,11 @@ public final class TUI {
 		grid = new Grid(GRIDSIZE);//creates a 3x3 grid
 		
 		Scanner sc = new Scanner(System.in);
-		System.out.println("Select 1 player mode (1) or 2 player mode (2)");
-		int mode = sc.nextInt();
+		int mode = readInt(sc, "Select 1 player mode (1) or 2 player mode (2)");
+		while (mode != 1 && mode != 2) {
+			System.out.println("Please enter 1 or 2.");
+			mode = readInt(sc, "Select 1 player mode (1) or 2 player mode (2)");
+		}
 		
 		if (mode == 1) {
 			P = new Player (grid, GRIDSIZE);
@@ -72,5 +73,18 @@ public final class TUI {
 		}
 		
 		return true;
+	}
+
+	static int readInt(Scanner sc, String prompt) {
+		System.out.println(prompt);
+		while (!sc.hasNextInt()) {
+			if (!sc.hasNext()) {
+				throw new java.util.NoSuchElementException("Input ended");
+			}
+			sc.next();
+			System.out.println("Please enter a valid integer.");
+			System.out.println(prompt);
+		}
+		return sc.nextInt();
 	}
 }
